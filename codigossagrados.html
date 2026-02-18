@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contador con sonido 3s</title>
+  <style>
+    body{font-family:Arial, Helvetica, sans-serif;
+   
+      background-color: cornflowerblue
+    
+  }
+ body{text-align: center}
+    
+      h2{font-size:150px;}
+
+     p{font-size:150px;}
+
+     button{font-size:100px  ;
+   cursor:pointer;
+    padding:40px    80px ;
+  min-width:550px;
+    margin-top:30px;   }
+
+
+  </style>
+</head>
+<body>
+
+  <h2>Contador de codigos
+  </h2>
+  <p>codigos 
+     <span id="contador">0</span></p>
+
+  <button onclick="sumarClick()">Haz clic
+    
+  </button>
+  <button onclick="activarsonido()">activarsonido</button>
+
+  <!-- Audio -->
+  <audio id="sonido">
+    <source src="imagen/sonido campanas.mp3"audio/mpeg">
+  </audio>
+
+  <script>
+    let clicks = 0;
+    let maximo = 45;
+    let reproduciendo = false; // evita que se repita el sonido
+
+    function sumarClick() {
+
+      if (reproduciendo) return; // si está sonando, no hace nada
+
+      clicks++;
+      document.getElementById("contador").textContent = clicks;
+
+      if (clicks === maximo) {
+        reproduciendo = true;
+
+        const audio = document.getElementById("sonido");
+        audio.currentTime = 0;
+
+      
+        audio.play();
+
+        // Espera 3 segundos
+        setTimeout(() => {
+          audio.pause();        // parar sonido
+          audio.currentTime = 0;
+          clicks = 0;           // reiniciar contador
+          document.getElementById("contador").textContent = clicks;
+          reproduciendo = false;
+        }, 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
